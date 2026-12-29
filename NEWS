@@ -13,6 +13,12 @@ New in 1.20.1 (????-??-??):
     nobase_ variables and could create a dependency cycle.
     (bug#7328, Debian bug#704225)
 
+  - A config header in a directory without its own Makefile, such as
+    "AC_CONFIG_HEADERS([common/config.h])" with no common/Makefile, is
+    now brought up to date by "make" in the top directory.  The
+    top-level Makefile had the rules to rebuild it, but neither "all"
+    nor "all-am" depended on it.
+
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 New in 1.20 (2026-11-07):
 

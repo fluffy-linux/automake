@@ -4876,6 +4876,26 @@ sub handle_install ()
 }
 
 
+sub local_config_headers ()
+{
+  my @hdrs;
+  foreach my $spec (@config_headers)
+    {
+      my ($out) = split_config_file_spec ($spec);
+      my $dir = dirname ($out);
+      if ($dir eq $relative_dir)
+	{
+	  push @hdrs, basename ($out);
+	}
+      elsif ($relative_dir eq '.' && ! is_make_dir ($dir)
+	     && (substitute_ac_subst_variables $out) !~ /\$/)
+	{
+	  push @hdrs, $out;
+	}
+    }
+  return @hdrs;
+}
+
 # handle_all ($MAKEFILE)
 #-----------------------
 # Deal with 'all' and 'all-am'.
@@ -4890,12 +4910,8 @@ sub handle_all
     # right enough.
     unshift (@all, basename ($makefile));
 
-    foreach my $spec (@config_headers)
-      {
-	my ($out, @ins) = split_config_file_spec ($spec);
-	push (@all, basename ($out))
-	  if dirname ($out) eq $relative_dir;
-      }
+    my @config_h = local_config_headers ();
+    push (@all, @config_h);
 
     # Install 'all' hooks.
     push (@all, "all-local")
@@ -4910,12 +4926,7 @@ sub handle_all
     my @local_headers = ();
     push @local_headers, '$(BUILT_SOURCES)'
       if var ('BUILT_SOURCES');
-    foreach my $spec (@config_headers)
-      {
-	my ($out, @ins) = split_config_file_spec ($spec);
-	push @local_headers, basename ($out)
-	  if dirname ($out) eq $relative_dir;
-      }
+    push @local_headers, @config_h;
 
     if (@local_headers)
       {

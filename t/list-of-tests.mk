@@ -346,6 +346,7 @@ t/confdeps.sh \
 t/conff.sh \
 t/conff2.sh \
 t/conffile-leading-dot.sh \
+t/confh-nomakedir.sh \
 t/confh-subdir-clean.sh \
 t/confh.sh \
 t/confh4.sh \
