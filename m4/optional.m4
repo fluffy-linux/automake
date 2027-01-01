@@ -1,7 +1,7 @@
 ##                                                       -*- Autoconf -*-
 ## AM_OPTIONAL_AUTOMAKE -- skip `dist-XXX' formats whose tool is absent.
 
-# Copyright (C) 2026 Free Software Foundation, Inc.
+# Copyright (C) 2026-2027 Free Software Foundation, Inc.
 #
 # This file is free software; the Free Software Foundation
 # gives unlimited permission to copy and/or distribute it,
